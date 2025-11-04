@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume - Carter J. Verhasselt</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            background: linear-gradient(135deg, #7a0019 0%, #5c0014 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+            color: #fff;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .nav-menu {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .nav-menu a {
+            display: inline-block;
+            padding: 12px 24px;
+            background: rgba(255,204,51,0.12);
+            color: #7a0019;
+            text-decoration: none;
+            border-radius: 30px;
+            margin: 0 10px;
+            transition: all 0.3s ease;
+            font-weight:600;
+        }
+
+        .nav-menu a:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .resume-card { background: rgba(255,255,255,0.04); border-radius:20px; padding:50px; box-shadow:0 10px 30px rgba(0,0,0,0.2); margin-bottom:30px; border:1px solid rgba(255,204,51,0.06) }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .header h1 { color:#ffcc33; font-size:2.5rem; margin-bottom:15px }
+
+        .contact-info { color:#fff; text-align:center; margin-bottom:30px }
+
+        .section {
+            margin-bottom: 40px;
+        }
+
+        .section h2 { color:#ffcc33; font-size:1.8rem; margin-bottom:20px; padding-bottom:10px; border-bottom:2px solid rgba(255,204,51,0.12) }
+
+        .intro { background: rgba(255,255,255,0.03); padding:25px; border-radius:10px; margin-bottom:30px; line-height:1.8; color:#fff }
+
+        .education-item, .experience-item {
+            margin-bottom: 25px;
+        }
+
+        .education-item h3, .experience-item h3 { color:#ffcc33; font-size:1.3rem; margin-bottom:5px }
+
+        .date {
+            color: #666;
+            font-style: italic;
+            margin-bottom: 10px;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .skill-item { background: rgba(255,255,255,0.03); padding:15px; border-radius:8px; text-align:center; transition: transform 0.3s ease; color:#fff }
+
+        .skill-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .interests {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .interest-item { background: rgba(255,204,51,0.12); padding:10px 20px; border-radius:25px; color:#7a0019; font-weight:500 }
+
+        .references {
+            text-align: center;
+            color: #666;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <nav class="nav-menu">
+            <a href="index.html">Home</a>
+            <a href="hobbies.html">Hobbies</a>
+            <a href="resume.html">Resume</a>
+            <a href="discover.html">Discover</a>
+            <a href="game.html">Game</a>
+            <a href="about.html">About Me</a>
+        </nav>
+
+        <div class="resume-card">
+            <div class="header">
+                <h1>Carter J. Verhasselt</h1>
+            </div>
+
+            <div class="contact-info">
+                <p>66664 180th street Darwin, MN</p>
+                <p>Phone: 320-582-2425 | Email: dcz5@icloud.com</p>
+            </div>
+
+            <div class="section">
+                <div class="intro">
+                    I am a highly motivated, responsible and dependable college sophomore at the University of Minnesota Duluth. 
+                    I am looking for an internship opportunity to gain valuable experience while developing my professional skills. 
+                    I'm eager to learn and willing to go the extra mile, working as hard as possible to achieve success.
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>Education</h2>
+                <div class="education-item">
+                    <h3>University of Minnesota Duluth</h3>
+                    <p>Major: Business Management</p>
+                    <p>GPA: 3.7 (Freshman Year)</p>
+                    <p>Expected Graduation: May 2028</p>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>Experience</h2>
+                <div class="experience-item">
+                    <h3>Forestry, City of Hutchinson</h3>
+                    <div class="date">May 2025 - August 2025</div>
+                    <ul>
+                        <li>Worked 40 hour weeks</li>
+                        <li>Plant and maintain trees</li>
+                        <li>Collaborated effectively with team members</li>
+                    </ul>
+                </div>
+
+                <div class="experience-item">
+                    <h3>Excelsior Homes</h3>
+                    <div class="date">May 2022 - August 2024</div>
+                    <ul>
+                        <li>Built and maintained houses</li>
+                        <li>Developed strong teamwork skills</li>
+                        <li>Gained hands-on construction experience</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>Skills</h2>
+                <div class="skills-grid">
+                    <div class="skill-item">Hard-Working</div>
+                    <div class="skill-item">Reliable</div>
+                    <div class="skill-item">Self-Starter</div>
+                    <div class="skill-item">Adaptable</div>
+                    <div class="skill-item">Great with People</div>
+                    <div class="skill-item">Takes Initiative</div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>Interests</h2>
+                <div class="interests">
+                    <span class="interest-item">Golf</span>
+                    <span class="interest-item">Sports</span>
+                    <span class="interest-item">Outdoor Activities</span>
+                    <span class="interest-item">Hunting</span>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="references">
+                    References available upon request
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

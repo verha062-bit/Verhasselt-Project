@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Hobbies</title>
+    <style>
+        * { margin:0; padding:0; box-sizing:border-box; }
+        body {
+            font-family: 'Arial', sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #7a0019 0%, #5c0014 100%);
+            color: #fff;
+            line-height: 1.6;
+        }
+        .container { max-width:1200px; margin:0 auto; padding:40px 20px }
+        header { text-align:center; padding:40px 0; color:white }
+        .nav-links { text-align:center; margin-bottom:40px }
+        .nav-links a { display:inline-block; padding:12px 24px; background: rgba(255,204,51,0.12); color:#7a0019; text-decoration:none; border-radius:30px; margin:0 10px; transition:all 0.3s ease; font-weight:600 }
+        .nav-links a:hover { background: rgba(255,204,51,0.18); transform:translateY(-2px) }
+        h1 { font-size:2.5rem; margin-bottom:1rem; font-weight:700; letter-spacing:1px; color:#ffcc33 }
+        .hobby-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:30px; padding:20px 0 }
+        .hobby-card { background: rgba(255,255,255,0.95); border-radius:20px; overflow:hidden; box-shadow:0 10px 30px rgba(0,0,0,0.1); transition:transform 0.3s ease }
+        .hobby-card:hover { transform:translateY(-5px) }
+        .hobby-image { width:100%; height:250px; object-fit:cover }
+        .hobby-content { padding:25px }
+        .hobby-title { color:#000; font-size:1.8rem; margin-bottom:15px }
+        .hobby-description { color:#444; font-size:1.1rem; margin-bottom:15px }
+        .hobby-highlights { list-style:none; padding-left:0 }
+        .hobby-highlights li { margin-bottom:8px; padding-left:20px; position:relative }
+        .hobby-highlights li:before { content:"•"; color:#000; position:absolute; left:0 }
+        .learn-more { display:inline-block; margin-top:20px; padding:10px 20px; background: linear-gradient(135deg,#7a0019 0%, #5c0014 100%); color:white; text-decoration:none; border-radius:25px; transition:all 0.3s ease }
+        .learn-more:hover { background: linear-gradient(135deg,#5c0014 0%, #7a0019 100%); transform:translateX(5px) }
+    </style>
+                </div>
+            </div>
+
+            <div class="hobby-card">
+                <img src="media/hiking.jpg" alt="Hiking" class="hobby-image">
+                <div class="hobby-content">
+                    <h2 class="hobby-title">Hiking</h2>
+                    <p class="hobby-description">
+                        Hiking allows me to connect with nature while staying active. Each trail offers a new adventure and spectacular views of the natural world.
+                    </p>
+                    <ul class="hobby-highlights">
+                        <li>Explore new trails and terrains</li>
+                        <li>Photography of scenic views</li>
+                        <li>Physical fitness and mental clarity</li>
+                        <li>Wildlife and nature observation</li>
+                    </ul>
+                    <a href="hiking.html" class="learn-more">Learn More About My Hiking Adventures →</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

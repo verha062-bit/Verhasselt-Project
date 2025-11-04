@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Blackjack</title>
+  <style>
+  :root{--maroon:#7a0019;--maroon-dark:#5c0014;--gold:#ffcc33;--card:#ffffff;--accent:#ffcc33}
+  body{margin:0;min-height:100vh;font-family:Arial,Helvetica,sans-serif;background:linear-gradient(135deg,var(--maroon),var(--maroon-dark));color:#fff;display:flex;align-items:flex-start;justify-content:center;padding:32px}
+    .page{width:100%;max-width:1000px}
+    .nav{margin-bottom:16px}
+    .nav a{color:#fff;text-decoration:none;background:rgba(255,255,255,0.08);padding:8px 12px;border-radius:8px}
+
+    /* site header/nav to match other pages */
+    header{ text-align:center; margin-bottom:12px }
+    header h1{ margin:0; font-size:1.6rem }
+    .nav-links{ display:flex; justify-content:center; gap:10px; margin-top:8px }
+    .nav-links a{ padding:8px 16px; border-radius:20px; text-decoration:none; color:#fff; background:rgba(255,255,255,0.08); font-weight:600 }
+
+  .table{background:linear-gradient(180deg,var(--maroon-dark) 0%, var(--maroon) 100%);padding:20px;border-radius:14px;box-shadow:0 10px 40px rgba(0,0,0,0.4)}
+    .top-row{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:12px}
+    .chips, .bet{background:rgba(255,255,255,0.06);padding:10px 14px;border-radius:10px}
+    .bets button{margin-right:8px;padding:8px 12px;border-radius:8px;border:none;background:var(--bg2);color:#fff;cursor:pointer}
+    .bets button:disabled{opacity:0.45;cursor:not-allowed}
+
+    .board{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    .area{background:rgba(255,255,255,0.03);padding:14px;border-radius:10px;min-height:160px}
+    .area h2{margin:0 0 10px 0;font-size:18px}
+    .hand{display:flex;gap:10px;flex-wrap:wrap}
+
+    .card{width:72px;height:98px;border-radius:8px;background:var(--card);color:#000;display:flex;align-items:center;justify-content:center;font-weight:700;box-shadow:0 6px 14px rgba(0,0,0,0.3)}
+    .card.red{color:#c0392b}
+    .card.hidden{background:#111;color:#fff;font-weight:900}
+
+    .controls{display:flex;gap:8px;align-items:center}
+    button.control{padding:10px 14px;border-radius:8px;border:none;background:var(--green);color:#fff;cursor:pointer}
+    button.control:disabled{opacity:0.5;cursor:not-allowed}
+
+    .status{margin-top:12px;font-weight:700;text-align:center}
+
+    @media (max-width:720px){.board{grid-template-columns:1fr}.top-row{flex-direction:column;align-items:stretch}.controls{flex-wrap:wrap}}
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <h1>Carter J. Verhasselt</h1>
+      <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="hobbies.html">Hobbies</a>
+            <a href="resume.html">Resume</a>
+            <a href="discover.html">Discover</a>
+            <a href="game.html">Game</a>
+            <a href="about.html">About Me</a>
+      </div>
+    </header>
+
+    <div class="table">
+      <div class="top-row">
+        <div class="chips">Chips: $<span id="chips">1000</span></div>
+        <div class="bets">
+          <button onclick="placeBet(10)">+ $10</button>
+          <button onclick="placeBet(25)">+ $25</button>
+          <button onclick="placeBet(100)">+ $100</button>
+          <button onclick="resetBet()">Reset Bet</button>
+          <span style="margin-left:12px">Current Bet: $<span id="current-bet">0</span></span>
+        </div>
+        <div class="controls">
+          <button id="deal-button" class="control" onclick="startRound()" disabled>Deal</button>
+          <button id="hit-button" class="control" onclick="hit()" disabled>Hit</button>
+          <button id="stand-button" class="control" onclick="stand()" disabled>Stand</button>
+        </div>
+      </div>
+
+      <div class="board">
+        <div class="area">
+          <h2>Dealer's Hand (<span id="dealer-score">0</span>)</h2>
+          <div id="dealer-hand" class="hand"></div>
+        </div>
+
+        <div class="area">
+          <h2>Your Hand (<span id="player-score">0</span>)</h2>
+          <div id="player-hand" class="hand"></div>
+          <div class="status" id="status">Place a bet to begin.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Game state
+    const suits = ['♥','♦','♣','♠'];
+    const values = ['2','3','4','5','6','7','8','9','10','J','Q','K','A'];
+    let deck = [];
+    let playerHand = [];
+    let dealerHand = [];
+    let chips = 1000;
+    let currentBet = 0;
+    let gameInProgress = false;
+
+    // DOM
+    const chipsSpan = document.getElementById('chips');
+    const currentBetSpan = document.getElementById('current-bet');
+    const dealerHandDiv = document.getElementById('dealer-hand');
+    const playerHandDiv = document.getElementById('player-hand');
+    const dealerScoreSpan = document.getElementById('dealer-score');
+    const playerScoreSpan = document.getElementById('player-score');
+    const statusDiv = document.getElementById('status');
+    const dealBtn = document.getElementById('deal-button');
+    const hitBtn = document.getElementById('hit-button');
+    const standBtn = document.getElementById('stand-button');
+
+    function createDeck(){
+      deck = [];
+      for(const s of suits){
+        for(const v of values){ deck.push({suit:s, value:v}); }
+      }
+    }
+
+    function shuffleDeck(){
+      for(let i=deck.length-1;i>0;i--){
+        const j = Math.floor(Math.random()*(i+1));
+        [deck[i],deck[j]] = [deck[j],deck[i]];
+      }
+    }
+
+    function getCardValue(card){
+      if(['K','Q','J'].includes(card.value)) return 10;
+      if(card.value === 'A') return 11;
+      return parseInt(card.value,10);
+    }
+
+    function getHandValue(hand){
+      let total=0; let aces=0;
+      for(const c of hand){
+        if(c.value==='A'){aces++; total+=11;} else total+=getCardValue(c);
+      }
+      while(total>21 && aces>0){ total-=10; aces--; }
+      return total;
+    }
+
+    function createCardElem(card, hidden=false){
+      const d = document.createElement('div'); d.className='card';
+      if(hidden){ d.classList.add('hidden'); d.textContent='?'; return d; }
+      d.textContent = card.value + card.suit;
+      if(card.suit==='♥' || card.suit==='♦') d.classList.add('red');
+      return d;
+    }
+
+    function updateDisplay(){
+      dealerHandDiv.innerHTML=''; playerHandDiv.innerHTML='';
+      dealerHand.forEach((c,i)=>{
+        const hidden = (i===1 && gameInProgress);
+        dealerHandDiv.appendChild(createCardElem(c, hidden));
+      });
+      playerHand.forEach(c=> playerHandDiv.appendChild(createCardElem(c)));
+
+      playerScoreSpan.textContent = getHandValue(playerHand);
+      dealerScoreSpan.textContent = gameInProgress ? getHandValue([dealerHand[0]]) : getHandValue(dealerHand);
+      chipsSpan.textContent = chips;
+      currentBetSpan.textContent = currentBet;
+    }
+
+    function placeBet(amount){
+      if(gameInProgress) return;
+      if(chips>=amount){ chips-=amount; currentBet+=amount; dealBtn.disabled=false; updateDisplay(); }
+    }
+
+    function resetBet(){ if(gameInProgress) return; chips+=currentBet; currentBet=0; dealBtn.disabled=true; updateDisplay(); }
+
+    function startRound(){
+      if(currentBet===0) return;
+      gameInProgress = true; createDeck(); shuffleDeck();
+      playerHand = [deck.pop(), deck.pop()];
+      dealerHand = [deck.pop(), deck.pop()];
+
+      dealBtn.disabled = true; hitBtn.disabled=false; standBtn.disabled=false;
+      statusDiv.textContent = '';
+      updateDisplay();
+
+      // Check for natural blackjack
+      const pval = getHandValue(playerHand);
+      const dval = getHandValue(dealerHand);
+      if(pval===21){
+        // reveal dealer
+        gameInProgress = false;
+        updateDisplay();
+        if(dval===21){ endRound("Push! Both have Blackjack.",'tie'); }
+        else { endRound('Blackjack! You win 3:2 payout', true, 1.5); }
+      }
+    }
+
+    function hit(){ if(!gameInProgress) return; playerHand.push(deck.pop()); updateDisplay(); const val=getHandValue(playerHand); if(val>21) endRound('Bust! Dealer wins'); else if(val===21) stand(); }
+
+    function stand(){ if(!gameInProgress) return; gameInProgress=false; // reveal dealer
+      while(getHandValue(dealerHand)<17) dealerHand.push(deck.pop());
+      const p = getHandValue(playerHand); const d = getHandValue(dealerHand);
+      updateDisplay();
+      if(d>21) endRound('Dealer busts! You win!', true);
+      else if(p>d) endRound('You win!', true);
+      else if(d>p) endRound('Dealer wins');
+      else endRound("Push! It's a tie", 'tie');
+    }
+
+    function endRound(message, playerWins=false, payoutMultiplier=1){
+      gameInProgress=false; statusDiv.textContent = message;
+      hitBtn.disabled=true; standBtn.disabled=true;
+      // payout: if playerWins true -> chips += bet * (1 + payoutMultiplier)
+      if(playerWins===true){
+        if(payoutMultiplier===1.5){ chips += Math.round(currentBet*2.5); } // paid 3:2 -> original bet already deducted, so add 2.5x? Simpler: pay 2.5x total
+        else chips += currentBet*2;
+      } else if(playerWins==='tie'){ chips += currentBet; }
+      currentBet = 0; updateDisplay(); dealBtn.disabled=true;
+    }
+
+    // initialize
+    createDeck(); shuffleDeck(); updateDisplay();
+    dealBtn.disabled=true; hitBtn.disabled=true; standBtn.disabled=true;
+
+  </script>
+</body>
+</html>

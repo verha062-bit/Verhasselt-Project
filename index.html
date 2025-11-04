@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carter J. Verhasselt - Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #7a0019 0%, #5c0014 100%);
+            color: #fff;
+            line-height: 1.6;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect fill="%23ffffff" fill-opacity="0.03" width="100" height="100"/></svg>') repeat;
+            pointer-events: none;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 0;
+            color: white;
+            position: relative;
+        }
+
+        header::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, #fff, transparent);
+        }
+
+        .nav-links {
+            text-align: center;
+            margin: 30px 0 50px;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .nav-links a {
+            padding: 12px 28px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-links a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateX(-100%);
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .nav-links a:hover::before {
+            transform: translateX(0);
+        }
+
+        .nav-links a:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            background: linear-gradient(135deg, #ffffff 0%, #e0e0e0 100%);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            color: transparent;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.2);
+            position: relative;
+            display: inline-block;
+        }
+
+        .hobby-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 40px;
+            padding: 20px 0;
+            perspective: 1000px;
+        }
+
+        .hobby-card {
+            background: rgba(255, 255, 255, 0.97);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-style: preserve-3d;
+            position: relative;
+        }
+
+        .hobby-card:hover {
+            transform: translateY(-10px) rotateX(5deg);
+            box-shadow: 0 25px 45px rgba(0,0,0,0.3);
+        }
+
+        .hobby-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .hobby-card:hover .hobby-image {
+            transform: scale(1.05);
+        }
+
+        .hobby-content {
+            padding: 30px;
+            background: linear-gradient(to bottom, rgba(255,255,255,0.95), rgba(255,255,255,1));
+        }
+
+        .hobby-title {
+            color: #000;
+            font-size: 2rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .hobby-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, #7a0019, #ffcc33);
+            border-radius: 2px;
+        }
+
+        .hobby-description {
+            color: #444;
+            font-size: 1.1rem;
+            margin-bottom: 25px;
+            line-height: 1.8;
+        }
+
+        .hobby-highlights {
+            list-style: none;
+            padding-left: 0;
+            margin-bottom: 30px;
+        }
+
+        .hobby-highlights li {
+            margin-bottom: 12px;
+            padding-left: 28px;
+            position: relative;
+            color: #555;
+        }
+
+        .hobby-highlights li::before {
+            content: "→";
+            color: #000;
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+
+        .learn-more {
+            display: inline-block;
+            padding: 12px 30px;
+            background: linear-gradient(135deg, #7a0019 0%, #5c0014 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .learn-more:hover {
+            transform: translateY(-2px) translateX(3px);
+            box-shadow: 0 5px 15px rgba(122, 0, 25, 0.35);
+            background: linear-gradient(135deg, #5c0014 0%, #7a0019 100%);
+        }
+
+        /* Profile Section Styles */
+        .profile-section {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            margin-bottom: 60px;
+            background: rgba(255, 255, 255, 0.97);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+        }
+
+        .profile-image-container {
+            flex-shrink: 0;
+            width: 200px;
+            height: 200px;
+        }
+
+        .profile-image {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid white;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .profile-image:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.3);
+        }
+
+        .profile-content {
+            flex-grow: 1;
+        }
+
+        .profile-content h2 {
+            color: #000;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .profile-content p {
+            color: #444;
+            font-size: 1.2rem;
+            line-height: 1.8;
+        }
+
+        .welcome-container {
+            display: flex;
+            align-items: flex-start;
+            gap: 30px;
+        }
+
+        .welcome-photo-box {
+            flex-shrink: 0;
+            width: 180px;
+            height: 240px;
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .welcome-photo-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+        }
+
+        .welcome-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .welcome-photo-box:hover .welcome-image {
+            transform: scale(1.05);
+        }
+
+        .welcome-text {
+            flex-grow: 1;
+        }
+
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hobby-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-links {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .nav-links a {
+                width: 80%;
+                margin: 0 auto;
+            }
+
+            .profile-section {
+                flex-direction: column;
+                text-align: center;
+                padding: 30px;
+            }
+
+            .profile-content h2 {
+                font-size: 2rem;
+            }
+
+            .welcome-container {
+                flex-direction: column;
+                align-items: center;
+                gap: 20px;
+            }
+
+            .welcome-photo-box {
+                width: 160px;
+                height: 220px;
+            }
+
+            .welcome-text {
+                text-align: center;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .image-placeholder {
+                height: 200px;
+            }
+        }
+
+        @media (hover: hover) {
+            .hobby-card:hover {
+                transform: translateY(-10px) rotateX(5deg);
+            }
+        }
+        /* Maroon & Gold theme variables and overrides */
+        :root { --maroon: #7a0019; --maroon-dark: #5c0014; --gold: #ffcc33; }
+        body { background: linear-gradient(135deg, var(--maroon), var(--maroon-dark)); color: #fff; }
+        .nav-links a { background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.12); }
+        .nav-links a:hover::before { background: rgba(255,204,51,0.12); }
+    h1 { text-shadow: 3px 3px 6px rgba(0,0,0,0.25); }
+        .hobby-card { background: rgba(255,255,255,0.95); }
+        .hobby-title { color: var(--maroon); }
+        .hobby-title::after { background: linear-gradient(90deg, var(--maroon), var(--maroon-dark)); }
+        .learn-more { background: linear-gradient(135deg, var(--maroon), var(--maroon-dark)); }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Carter J. Verhasselt</h1>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="hobbies.html">Hobbies</a>
+            <a href="resume.html">Resume</a>
+            <a href="discover.html">Discover</a>
+            <a href="game.html">Game</a>
+            <a href="about.html">About Me</a>
+        </div>
+    </header>
+    
+    <div class="container">
+        <div class="profile-section">
+            <div class="profile-image-container">
+                <img src="media/headshot.jpeg" alt="Carter J. Verhasselt" class="profile-image">
+            </div>
+            <div class="profile-content">
+                <div class="welcome-container">
+                    <div class="welcome-text">
+                        <h2>Welcome!</h2>
+                        <p>I'm Carter J. Verhasselt, and this is my personal portfolio showcasing my interests and experiences.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="hobby-grid">
+            <div class="hobby-card">
+                <img src="media/golf.jpeg" alt="Golfing" class="hobby-image">
+                <div class="hobby-content">
+                    <h2 class="hobby-title">Golfing</h2>
+                    <p class="hobby-description">
+                        Golf is my passion for precision and outdoor recreation. It's a sport that combines technical skill, strategy, and the enjoyment of beautiful landscapes.
+                    </p>
+                    <ul class="hobby-highlights">
+                        <li>Practice regular techniques and form</li>
+                        <li>Explore different golf courses</li>
+                        <li>Challenge myself to improve my handicap</li>
+                        <li>Enjoy the social aspects of the game</li>
+                    </ul>
+                    <a href="hobbies.html#golf" class="learn-more">Learn More About My Golf Journey →</a>
+                </div>
+            </div>
+
+            <div class="hobby-card">
+                <img src="media/hiking.jpeg" alt="Hiking" class="hobby-image">
+                <div class="hobby-content">
+                    <h2 class="hobby-title">Hiking</h2>
+                    <p class="hobby-description">
+                        Hiking allows me to connect with nature while staying active. Each trail offers a new adventure and spectacular views of the natural world.
+                    </p>
+                    <ul class="hobby-highlights">
+                        <li>Explore new trails and terrains</li>
+                        <li>Photography of scenic views</li>
+                        <li>Physical fitness and mental clarity</li>
+                        <li>Wildlife and nature observation</li>
+                    </ul>
+                    <a href="hobbies.html#hiking" class="learn-more">Learn More About My Hiking Adventures →</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
